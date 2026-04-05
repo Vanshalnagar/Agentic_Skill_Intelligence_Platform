@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pydantic
+langchain
+langchain-core
+langchain-groq
+langchain-openai
+langgraph
+pymongo
+python-dotenv
+requests
+aiofiles
+google-search-results
+PyMuPDF
