@@ -118,7 +118,14 @@ Agentic_Skill_Intelligence_Platform/
 │   ├── tailwind.config.js
 │   ├── postcss.config.js
 │   └── package.json
-├── model/                     # Python career service models
+├── model/                     # FastAPI-based skill intelligence service
+│   ├── main.py                # Chat endpoint FastAPI app
+│   ├── chats.py               # Agentic chat workflow and tools
+│   ├── model1/                # Career gap analysis FastAPI app
+│   │   ├── main.py
+│   │   ├── services.py
+│   │   ├── models.py
+│   │   └── career_gap_service.py
 ├── SETUP_GUIDE.md
 ├── AUTH_SYSTEM_STATUS.md
 ├── OAUTH_SETUP_GUIDE.md
@@ -132,8 +139,10 @@ Agentic_Skill_Intelligence_Platform/
 ### Prerequisites
 - Node.js v14 or higher
 - npm or yarn
+- Python 3.10+
 - MongoDB Atlas account
 - Gmail account or SMTP credentials for email notifications
+- Optional: Groq and SerpAPI API keys for the FastAPI model services
 
 ### 1. Clone the repository
 ```bash
@@ -176,6 +185,28 @@ Open the app at:
 - `http://localhost:3000`
 
 If the backend is running correctly, the frontend will connect to the API and allow authentication, skill analysis, and report generation.
+
+### 4. FastAPI model service setup
+```bash
+cd ../model
+pip install -r resuirement.txt
+```
+
+Run the chat API:
+```bash
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
+
+Run the career gap analysis API:
+```bash
+cd model1
+uvicorn main:app --reload --host 0.0.0.0 --port 8001
+```
+
+Useful endpoints:
+- `POST /chat` for the agentic chat assistant
+- `POST /analyze-career-gap` for career gap analysis
+- `POST /predict` for resume-based skill extraction
 
 ---
 

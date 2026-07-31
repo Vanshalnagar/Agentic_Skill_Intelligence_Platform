@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
-from chats import chat
+from typing import Optional
+from chats import chat  # import your chat() function
 
 app = FastAPI(title="Holistic Skill Intelligence API")
 
